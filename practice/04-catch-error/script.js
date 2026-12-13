@@ -22,6 +22,16 @@ function loadData(shouldFail) {
   });
 }
 
-const shouldFail = true;
+const shouldFail = false;
 
 // your code
+async function catchError(){
+  try{
+    const data = await loadData(shouldFail);
+    console.log(data);
+  }catch(error){
+    console.log("Error: " + error.message);
+  }
+}
+catchError()
+

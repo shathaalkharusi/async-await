@@ -23,3 +23,25 @@ function rounded(start) {
 }
 
 // your code
+async function sequential() {
+  const start = Date.now();
+
+  await loadUser();
+  await loadPosts();
+
+  console.log("Sequential: " + rounded(start) + " ms");
+}
+
+async function parallel() {
+  const start = Date.now();
+
+  await Promise.all([loadUser(),loadPosts()]);
+  console.log("Parallel: " + rounded(start) + " ms");
+  
+}
+
+async function main(){
+  await sequential();
+  await parallel();
+}
+main();

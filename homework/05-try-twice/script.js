@@ -30,3 +30,22 @@ function alwaysFails() {
 }
 
 // your code
+async function tryTwice(task) {
+  try {
+    return await task();
+  } catch (error) {
+    return await task();
+  }
+}
+
+async function main() {
+  console.log(await tryTwice(flaky));
+
+  try {
+    console.log(await tryTwice(alwaysFails));
+  } catch (error) {
+    console.log("Error: " + error.message);
+  }
+}
+
+main();

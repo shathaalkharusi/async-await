@@ -14,7 +14,7 @@ function getPrice() {
 }
 
 async function main() {
-  const price = getPrice();
+  const price =  await getPrice();
   console.log("Total:", price * 2);
 }
 

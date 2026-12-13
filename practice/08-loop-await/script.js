@@ -21,3 +21,13 @@ function delay(ms, value) {
 const ids = [1, 2, 3];
 
 // your code
+
+async function main() {
+  for (const id of ids){
+    await delay(200);
+    console.log("Processed " + id);
+  }
+  console.log("All done");
+}
+
+main();

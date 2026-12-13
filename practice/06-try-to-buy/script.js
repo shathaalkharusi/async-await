@@ -25,3 +25,16 @@ const keyboard = { name: "Keyboard", inStock: true };
 const mouse = { name: "Mouse", inStock: false };
 
 // your code
+async function tryToBuy(product){
+  try{
+    const message = await buyProduct(product);
+    console.log(message);
+  } catch(error){
+    console.log("Error: " + error.message);
+  }
+}
+async function main(){
+  await tryToBuy(keyboard);
+  await tryToBuy(mouse);
+}
+main();
